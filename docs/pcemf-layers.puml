@@ -1,0 +1,37 @@
+@startuml pcemf-layers-source
+' 允许的依赖与 docs/pcemf-layers.svg 一致。
+' 提交的 docs/pcemf-layers.png 由该 SVG 导出，避免自动布线把箭头画到错误的层上。
+skinparam shadowing false
+skinparam backgroundColor #F7F4EE
+skinparam defaultFontName WenQuanYi Micro Hei
+skinparam ArrowColor #1F3A34
+skinparam ArrowThickness 1.4
+skinparam dpi 140
+skinparam linetype ortho
+top to bottom direction
+
+rectangle "presentation\n表示层  P*" as P #E7F0EC
+rectangle "control\n控制层  C*\nCStartup 与用例占位" as C #E7F0EC
+rectangle "domain.mediator\n中介层  M*\nMMediator\nMDataMapper · MIdentityMap · MUnitOfWork" as M #FFF6E8
+rectangle "domain.entity\n实体层  E*" as E #FDECEC
+rectangle "foundation\n基础层  F*\nJDBC 与 SQL" as F #E8EEF6
+rectangle "acquaintance\n相识层  IA*\n实体接口、状态常量\nIADatabaseStatus" as A #F3EAF6
+
+P -down-> C : 允许
+C -down-> M : 允许
+M -down-> E : 允许
+M -down-> F : 允许
+P -right-> A : 允许
+C -right-> A : 允许
+M -right-> A : 允许
+E -right-> A : 允许
+
+note bottom
+  禁止：presentation → mediator / entity / foundation；
+  control → foundation 或具体 E*；
+  entity → mediator / foundation；
+  mediator → presentation / control；
+  foundation 不向上依赖。
+  JDBC 与 SQL 只在 foundation。向上只通过 acquaintance。
+end note
+@enduml

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <rect width="1200" height="820" fill="#F7F4EE"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#1F3A34"/>
+    </marker>
+  </defs>
+
+  <text x="600" y="36" text-anchor="middle" font-family="WenQuanYi Micro Hei, sans-serif" font-size="22" fill="#1C2421">校园快递驿站管理系统</text>
+  <text x="600" y="62" text-anchor="middle" font-family="WenQuanYi Micro Hei, sans-serif" font-size="15" fill="#5E6A64">PCMEF+ 分层与允许的依赖（本迭代）</text>
+
+  <!-- downward -->
+  <line x1="450" y1="156" x2="450" y2="188" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="450" y1="278" x2="450" y2="338" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="300" y1="480" x2="185" y2="548" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="500" y1="480" x2="485" y2="548" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- toward acquaintance; foundation has none -->
+  <line x1="600" y1="112" x2="848" y2="130" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="600" y1="233" x2="848" y2="210" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="700" y1="415" x2="848" y2="320" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="610" y1="605" x2="848" y2="430" stroke="#1F3A34" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <g font-family="WenQuanYi Micro Hei, sans-serif" font-size="13" fill="#1F3A34">
+    <text x="458" y="178">允许</text>
+    <text x="458" y="314">允许</text>
+    <text x="210" y="528">允许</text>
+    <text x="508" y="524">允许</text>
+    <text x="700" y="112">允许</text>
+    <text x="700" y="214">允许</text>
+    <text x="760" y="360">允许</text>
+    <text x="760" y="530">允许</text>
+  </g>
+
+  <g font-family="WenQuanYi Micro Hei, sans-serif" fill="#1C2421">
+    <rect x="300" y="78" width="300" height="78" rx="8" fill="#E7F0EC" stroke="#1F3A34" stroke-width="1.5"/>
+    <text x="450" y="110" text-anchor="middle" font-size="16">presentation  表示层  P*</text>
+    <text x="450" y="134" text-anchor="middle" font-size="13" fill="#5E6A64">PMain · PShellFrame</text>
+
+    <rect x="300" y="198" width="300" height="80" rx="8" fill="#E7F0EC" stroke="#1F3A34" stroke-width="1.5"/>
+    <text x="450" y="230" text-anchor="middle" font-size="16">control  控制层  C*</text>
+    <text x="450" y="254" text-anchor="middle" font-size="13" fill="#5E6A64">CStartup 与各用例占位</text>
+
+    <rect x="200" y="348" width="500" height="132" rx="8" fill="#FFF6E8" stroke="#1F3A34" stroke-width="1.5"/>
+    <text x="450" y="380" text-anchor="middle" font-size="16">domain.mediator  中介层  M*</text>
+    <text x="450" y="406" text-anchor="middle" font-size="14">MMediator</text>
+    <text x="450" y="430" text-anchor="middle" font-size="13" fill="#5E6A64">MDataMapper · MIdentityMap · MUnitOfWork</text>
+    <text x="450" y="454" text-anchor="middle" font-size="13" fill="#5E6A64">入口面向控制层，写出时走基础层</text>
+
+    <rect x="60" y="558" width="250" height="110" rx="8" fill="#E8EEF6" stroke="#1F3A34" stroke-width="1.5"/>
+    <text x="185" y="592" text-anchor="middle" font-size="16">foundation  基础层  F*</text>
+    <text x="185" y="616" text-anchor="middle" font-size="13" fill="#5E6A64">FConnectionManager</text>
+    <text x="185" y="638" text-anchor="middle" font-size="13" fill="#5E6A64">FSql · FQuery</text>
+    <text x="185" y="658" text-anchor="middle" font-size="12" fill="#8C3A2F">不向上依赖</text>
+
+    <rect x="360" y="558" width="250" height="110" rx="8" fill="#FDECEC" stroke="#1F3A34" stroke-width="1.5"/>
+    <text x="485" y="592" text-anchor="middle" font-size="16">domain.entity  实体层  E*</text>
+    <text x="485" y="616" text-anchor="middle" font-size="13" fill="#5E6A64">EStudent · EParcel 等</text>
+    <text x="485" y="640" text-anchor="middle" font-size="13" fill="#5E6A64">只依赖 acquaintance</text>
+
+    <rect x="860" y="78" width="300" height="430" rx="8" fill="#F3EAF6" stroke="#1F3A34" stroke-width="1.5"/>
+    <text x="1010" y="160" text-anchor="middle" font-size="16">acquaintance</text>
+    <text x="1010" y="186" text-anchor="middle" font-size="16">相识层  IA*</text>
+    <text x="1010" y="230" text-anchor="middle" font-size="14">实体接口</text>
+    <text x="1010" y="256" text-anchor="middle" font-size="14">IAParcelState 等常量</text>
+    <text x="1010" y="282" text-anchor="middle" font-size="14">IADatabaseStatus</text>
+    <text x="1010" y="330" text-anchor="middle" font-size="13" fill="#5E6A64">上层与实体通过这里</text>
+    <text x="1010" y="352" text-anchor="middle" font-size="13" fill="#5E6A64">引用下层能力</text>
+  </g>
+
+  <rect x="60" y="700" width="1080" height="92" rx="8" fill="#FFF8F4" stroke="#8C3A2F" stroke-width="1.2"/>
+  <text x="80" y="728" font-family="WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#8C3A2F">禁止：presentation → mediator / entity / foundation；control → foundation 或具体 E* 类；</text>
+  <text x="80" y="752" font-family="WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#8C3A2F">entity → mediator / foundation；mediator → presentation / control；foundation 没有任何向上的箭头。</text>
+  <text x="80" y="776" font-family="WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#8C3A2F">JDBC 与 SQL 只在 foundation。main 在 presentation。</text>
+</svg>

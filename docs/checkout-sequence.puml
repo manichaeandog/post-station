@@ -1,0 +1,55 @@
+@startuml checkout-sequence
+title 学生取件核销
+skinparam defaultFontName WenQuanYi Micro Hei
+skinparam sequenceMessageAlign left
+
+actor "学生" as Student
+participant "PStudentPanel" as UI
+participant "CCheckout" as Control
+participant "MMediator\n(IAStationStore)" as Mediator
+participant "MDataMapper\nMParcelMapper" as Mapper
+participant "FQuery / FSql" as Foundation
+database "MySQL\ncampus_parcel" as DB
+participant "EParcel\n(作为 IAParcel)" as Entity
+participant "MUnitOfWork" as Unit
+
+Student -> UI : 选择待取包裹，填写取件码，按「核销」
+UI -> Control : checkout(studentId, trackingNo, code)
+Control -> Mediator : findParcelByTrackingNo(trackingNo)
+Mediator -> Mapper : query(SELECT_PARCEL_BY_TRACKING)
+Mapper -> Foundation : FQuery.query
+Foundation -> DB : SELECT * FROM parcel WHERE tracking_no = ?
+DB --> Foundation : 一行
+Foundation --> Mapper : FRow
+Mapper --> Mediator : fromRow 得到 EParcel
+Mediator -> Mediator : Identity Map：已有则返回同一实例
+Mediator --> Control : IAParcel
+
+alt 不是本人、状态不是待取，或取件码不一致
+  Control --> UI : 抛出 CRuleException\n不调用 commit
+  UI --> Student : 显示拒绝原因，状态不变
+else 学号相符、状态为待取、取件码一致
+  Control -> Control : 先改内存：状态改为已取，写下取件时间
+  Control -> Mediator : create(IAPickupRecord)
+  Mediator --> Control : 新的 EPickupRecord，staffId 为空
+  Control -> Mediator : insert(取件记录)
+  Control -> Mediator : update(包裹)
+  Control -> Mediator : find(IAShelf, shelfId)\n先查 Identity Map，未命中再按主键读库
+  Mediator --> Control : IAShelf
+  Control -> Control : 占用数减一（已是 0 则不动）
+  Control -> Mediator : update(货架)
+  Control -> Mediator : commit()
+  Mediator -> Unit : commit()
+  Unit -> Mapper : insertRow / updateRow
+  Mapper -> Foundation : FQuery.execute
+  Foundation -> DB : 同一个 JDBC 事务中的\nINSERT pickup_record、UPDATE parcel、UPDATE shelf
+  DB --> Foundation : 提交成功
+  Foundation --> Mapper : 完成
+  Mapper --> Unit : 完成
+  Unit --> Mediator : 完成
+  Mediator --> Control : 完成
+  Control --> UI : IAParcel，状态为已取
+  UI --> Student : 「已取走」，待取列表去掉这件
+end
+
+@enduml
