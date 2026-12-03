@@ -25,14 +25,15 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * 工作人员办理入库、上架、取件码、到件通知，检查超时包裹，并审核待审代取。
- * 每一步都把判断交给控制层。
+ * 工作人员页。办理页保留入库、上架、取件码、到件通知、超时和代取审核；
+ * 另设批量入库、拦截退回、破损丢失、审计查询和日报页签。每一步都把判断交给控制层。
  */
 final class PStaffPanel extends JPanel {
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
@@ -70,9 +71,25 @@ final class PStaffPanel extends JPanel {
         this.readyMessage = readyMessage;
         setOpaque(false);
         setBorder(BorderFactory.createEmptyBorder(16, 28, 16, 28));
-        add(buildForm(), BorderLayout.NORTH);
-        add(buildResult(), BorderLayout.CENTER);
-        add(buildActions(), BorderLayout.SOUTH);
+        JPanel handle = new JPanel(new BorderLayout());
+        handle.setOpaque(false);
+        handle.add(buildForm(), BorderLayout.NORTH);
+        handle.add(buildResult(), BorderLayout.CENTER);
+        handle.add(buildActions(), BorderLayout.SOUTH);
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.addTab("办理", handle);
+        tabs.addTab("批量入库", new PStaffBatchPanel(frame, actor));
+        tabs.addTab("拦截退回", new PStaffInterceptPanel(frame, actor));
+        tabs.addTab("破损丢失", new PStaffDamagePanel(frame, actor));
+        tabs.addTab("审计查询", new PStaffAuditPanel(frame, actor));
+        tabs.addTab("日报报表", new PStaffReportPanel(frame, actor));
+        tabs.addChangeListener(event -> {
+            Component selected = tabs.getSelectedComponent();
+            if (selected instanceof PStaffReloadable) {
+                ((PStaffReloadable) selected).reloadQuiet();
+            }
+        });
+        add(tabs, BorderLayout.CENTER);
         refreshOverdue(false);
     }
 

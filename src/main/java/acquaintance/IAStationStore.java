@@ -1,5 +1,6 @@
 package acquaintance;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -25,6 +26,8 @@ public interface IAStationStore {
 
     List<IAParcel> findParcelsByState(IAParcelState state);
 
+    List<IAParcel> findAllParcels();
+
     List<IANotice> findNoticesByParcel(long parcelId);
 
     List<IANotice> findNoticesByStudent(long studentId);
@@ -36,6 +39,18 @@ public interface IAStationStore {
     List<IAProxyRequest> findProxyRequestsByProxy(long proxyStudentId);
 
     List<IAProxyRequest> findProxyRequestsByStatus(IAProxyStatus status);
+
+    List<IAProxyRequest> findAllProxyRequests();
+
+    List<IAExceptionRecord> findExceptionRecordsByParcel(long parcelId);
+
+    List<IAExceptionRecord> findAllExceptionRecords();
+
+    List<IAAuditLog> findAllAuditLogs();
+
+    IADailyStats findDailyStatsByDate(LocalDate statDate);
+
+    List<IADailyStats> findAllDailyStats();
 
     <T extends IAEntity> T find(Class<T> view, long id);
 

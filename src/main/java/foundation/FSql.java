@@ -139,6 +139,45 @@ public final class FSql {
     public static final String SELECT_PROXY_REQUESTS_BY_STATUS =
             "SELECT * FROM proxy_request WHERE status = ? ORDER BY requested_at";
 
+    public static final String SELECT_EXCEPTIONS_BY_PARCEL =
+            "SELECT * FROM exception_record WHERE parcel_id = ? ORDER BY reported_at";
+
+    public static final String SELECT_EXCEPTIONS_BY_KIND =
+            "SELECT * FROM exception_record WHERE exception_kind = ? ORDER BY reported_at";
+
+    public static final String SELECT_UNRESOLVED_EXCEPTIONS =
+            "SELECT * FROM exception_record WHERE resolved = 0 ORDER BY reported_at";
+
+    public static final String SELECT_AUDIT_LOGS_BY_STAFF =
+            "SELECT * FROM audit_log WHERE staff_id = ? ORDER BY created_at DESC";
+
+    public static final String SELECT_AUDIT_LOGS_BY_TARGET =
+            "SELECT * FROM audit_log WHERE target_type = ? AND target_id = ? ORDER BY created_at DESC";
+
+    public static final String SELECT_AUDIT_LOGS_BETWEEN =
+            "SELECT * FROM audit_log WHERE created_at >= ? AND created_at < ? ORDER BY created_at DESC";
+
+    public static final String SELECT_DAILY_STATS_BY_DATE =
+            "SELECT * FROM daily_stats WHERE stat_date = ?";
+
+    public static final String SELECT_DAILY_STATS_BETWEEN =
+            "SELECT * FROM daily_stats WHERE stat_date >= ? AND stat_date <= ? ORDER BY stat_date";
+
+    public static final String SELECT_ALL_PARCELS =
+            "SELECT * FROM parcel ORDER BY inbound_at";
+
+    public static final String SELECT_ALL_PROXY_REQUESTS =
+            "SELECT * FROM proxy_request ORDER BY requested_at";
+
+    public static final String SELECT_ALL_EXCEPTION_RECORDS =
+            "SELECT * FROM exception_record ORDER BY reported_at";
+
+    public static final String SELECT_ALL_AUDIT_LOGS =
+            "SELECT * FROM audit_log ORDER BY created_at DESC";
+
+    public static final String SELECT_ALL_DAILY_STATS =
+            "SELECT * FROM daily_stats ORDER BY stat_date";
+
     private static final Set<String> TABLES;
 
     static {

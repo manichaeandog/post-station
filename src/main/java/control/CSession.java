@@ -19,6 +19,10 @@ public final class CSession {
     private final CCheckout checkout;
     private final COverdue overdue;
     private final CProxyPickup proxy;
+    private final CInterceptReturn interceptReturn;
+    private final CDamageLost damageLost;
+    private final CAudit audit;
+    private final CReport report;
 
     public CSession() {
         this(new MMediator());
@@ -35,6 +39,10 @@ public final class CSession {
         this.checkout = new CCheckout(shared);
         this.overdue = new COverdue(shared);
         this.proxy = new CProxyPickup(shared);
+        this.interceptReturn = new CInterceptReturn(shared);
+        this.damageLost = new CDamageLost(shared);
+        this.audit = new CAudit(shared);
+        this.report = new CReport(shared);
     }
 
     public IADatabaseStatus databaseStatus() {
@@ -75,5 +83,25 @@ public final class CSession {
 
     public CProxyPickup proxy() {
         return proxy;
+    }
+
+    public CInterceptReturn intercept() {
+        return interceptReturn;
+    }
+
+    public CInterceptReturn interceptReturn() {
+        return interceptReturn;
+    }
+
+    public CDamageLost damageLost() {
+        return damageLost;
+    }
+
+    public CAudit audit() {
+        return audit;
+    }
+
+    public CReport report() {
+        return report;
     }
 }

@@ -25,6 +25,7 @@ import domain.entity.EProxyRequest;
 import domain.entity.EShelf;
 import domain.entity.EStaff;
 import domain.entity.EStudent;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -155,6 +156,56 @@ final class CMemoryStore implements IAStationStore {
         return found;
     }
 
+
+    @Override
+    public List<IAParcel> findAllParcels() {
+        List<IAParcel> found = all(IAParcel.class);
+        found.sort(Comparator.comparing(IAParcel::getInboundAt, Comparator.nullsLast(Comparator.naturalOrder())));
+        return found;
+    }
+
+    @Override
+    public List<IAProxyRequest> findAllProxyRequests() {
+        return proxies(request -> true);
+    }
+
+    @Override
+    public List<IAExceptionRecord> findExceptionRecordsByParcel(long parcelId) {
+        List<IAExceptionRecord> found = new ArrayList<IAExceptionRecord>();
+        for (IAExceptionRecord record : all(IAExceptionRecord.class)) {
+            if (record.getParcelId() != null && record.getParcelId().longValue() == parcelId) {
+                found.add(record);
+            }
+        }
+        found.sort(Comparator.comparing(IAExceptionRecord::getReportedAt, Comparator.nullsLast(Comparator.naturalOrder())));
+        return found;
+    }
+
+    @Override
+    public List<IAExceptionRecord> findAllExceptionRecords() {
+        List<IAExceptionRecord> found = all(IAExceptionRecord.class);
+        found.sort(Comparator.comparing(IAExceptionRecord::getReportedAt, Comparator.nullsLast(Comparator.naturalOrder())));
+        return found;
+    }
+
+    @Override
+    public List<IAAuditLog> findAllAuditLogs() {
+        List<IAAuditLog> found = all(IAAuditLog.class);
+        found.sort(Comparator.comparing(IAAuditLog::getCreatedAt, Comparator.nullsLast(Comparator.reverseOrder())));
+        return found;
+    }
+
+    @Override
+    public IADailyStats findDailyStatsByDate(LocalDate statDate) {
+        return one(IADailyStats.class, stats -> statDate != null && statDate.equals(stats.getStatDate()));
+    }
+
+    @Override
+    public List<IADailyStats> findAllDailyStats() {
+        List<IADailyStats> found = all(IADailyStats.class);
+        found.sort(Comparator.comparing(IADailyStats::getStatDate, Comparator.nullsLast(Comparator.naturalOrder())));
+        return found;
+    }
     @Override
     public <T extends IAEntity> T find(Class<T> view, long id) {
         IAEntity found = bucket(kindOf(view)).get(Long.valueOf(id));

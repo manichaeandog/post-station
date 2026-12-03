@@ -30,6 +30,7 @@ import foundation.FConnectionManager;
 import foundation.FDataAccessException;
 import foundation.FDbConfig;
 import foundation.FSql;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -250,6 +251,42 @@ public final class MMediator implements IAStationStore {
                 status.label());
     }
 
+
+    @Override
+    public List<IAParcel> findAllParcels() {
+        return many(IAParcel.class, IAConstants.KIND_PARCEL, FSql.SELECT_ALL_PARCELS);
+    }
+
+    @Override
+    public List<IAProxyRequest> findAllProxyRequests() {
+        return many(IAProxyRequest.class, IAConstants.KIND_PROXY_REQUEST, FSql.SELECT_ALL_PROXY_REQUESTS);
+    }
+
+    @Override
+    public List<IAExceptionRecord> findExceptionRecordsByParcel(long parcelId) {
+        return many(IAExceptionRecord.class, IAConstants.KIND_EXCEPTION_RECORD, FSql.SELECT_EXCEPTIONS_BY_PARCEL,
+                Long.valueOf(parcelId));
+    }
+
+    @Override
+    public List<IAExceptionRecord> findAllExceptionRecords() {
+        return many(IAExceptionRecord.class, IAConstants.KIND_EXCEPTION_RECORD, FSql.SELECT_ALL_EXCEPTION_RECORDS);
+    }
+
+    @Override
+    public List<IAAuditLog> findAllAuditLogs() {
+        return many(IAAuditLog.class, IAConstants.KIND_AUDIT_LOG, FSql.SELECT_ALL_AUDIT_LOGS);
+    }
+
+    @Override
+    public IADailyStats findDailyStatsByDate(LocalDate statDate) {
+        return one(IADailyStats.class, IAConstants.KIND_DAILY_STATS, FSql.SELECT_DAILY_STATS_BY_DATE, statDate);
+    }
+
+    @Override
+    public List<IADailyStats> findAllDailyStats() {
+        return many(IADailyStats.class, IAConstants.KIND_DAILY_STATS, FSql.SELECT_ALL_DAILY_STATS);
+    }
     @Override
     public void close() {
         if (connections == null) {
